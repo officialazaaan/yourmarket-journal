@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#b8860b">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>XAUUSD Trading Journal</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1ea;--sf:#fffefa;--ink:#1d2433;--mut:#6b7385;--ln:#dcd8cb;--gold:#b8860b;--win:#17803d;--loss:#c0392b;--wbg:#e3f3e8;--lbg:#f8e4e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171a22;--sf:#20242f;--ink:#ece8dc;--mut:#98a0b2;--ln:#343a4a;--gold:#e0b84a;--win:#5fd08a;--loss:#f1796b;--wbg:#1d3a2a;--lbg:#43231f}}
+:root[data-theme="dark"]{--bg:#171a22;--sf:#20242f;--ink:#ece8dc;--mut:#98a0b2;--ln:#343a4a;--gold:#e0b84a;--win:#5fd08a;--loss:#f1796b;--wbg:#1d3a2a;--lbg:#43231f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+h1{font:600 28px Fraunces,Georgia,serif;margin:0}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:3px double var(--gold);padding-bottom:10px;margin-bottom:18px}
+header span{color:var(--mut);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px}
+.st{background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:10px 12px}
+.st b{display:block;font:600 22px Fraunces,Georgia,serif}
+.st small{color:var(--mut)}
+.pos{color:var(--win)}.neg{color:var(--loss)}
+form,.list{background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:16px;margin-bottom:18px}
+h2{font:600 18px Fraunces,Georgia,serif;margin:0 0 12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:flex;flex-direction:column;font-size:12.5px;color:var(--mut);gap:3px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:4px;padding:8px;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+textarea{min-height:70px;resize:vertical}
+.drop{margin-top:12px;border:2px dashed var(--ln);border-radius:6px;padding:16px;text-align:center;color:var(--mut);cursor:pointer}
+.drop.on{border-color:var(--gold);background:var(--bg)}
+.prev{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.prev div{position:relative}
+.prev img{height:80px;border-radius:4px;border:1px solid var(--ln);display:block}
+.prev button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--loss);color:#fff;cursor:pointer}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:4px;padding:10px 18px;font:600 14px Inter,sans-serif;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ln)}
+.row{display:flex;gap:8px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.f{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.f select{width:auto}
+.t{display:grid;grid-template-columns:96px 1fr auto;gap:12px;padding:12px 0;border-top:1px solid var(--ln);cursor:pointer;align-items:center}
+.t:first-of-type{border-top:0}
+.th{width:96px;height:64px;border-radius:4px;background:var(--bg);border:1px solid var(--ln);object-fit:cover;display:grid;place-items:center;color:var(--mut);font-size:11px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;margin-right:6px}
+.tag.b{background:var(--wbg);color:var(--win)}.tag.s{background:var(--lbg);color:var(--loss)}
+.pl{font:600 18px Fraunces,Georgia,serif;text-align:right}
+.mut{color:var(--mut);font-size:13px}
+.empty{text-align:center;color:var(--mut);padding:24px 0}
+#modal{position:fixed;inset:0;background:rgba(10,12,18,.8);display:none;overflow:auto;padding:20px 12px;z-index:20}
+#modal.on{display:block}
+.card{background:var(--sf);max-width:860px;margin:0 auto;border-radius:6px;padding:18px}
+.card img{width:100%;border-radius:4px;border:1px solid var(--ln);margin-top:10px;display:block}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:12px 0}
+.kv div{background:var(--bg);padding:8px;border-radius:4px}
+.kv small{display:block;color:var(--mut)}
+@media(max-width:520px){.t{grid-template-columns:72px 1fr auto}.th{width:72px;height:50px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>XAUUSD Journal</h1><span>Every trade, with its chart screenshot</span></header>
+<div class="stats" id="stats"></div>
+
+<form id="form">
+<h2 id="ftitle">New trade</h2>
+<div class="g">
+<label>Date &amp; time<input type="datetime-local" id="dt" required></label>
+<label>Direction<select id="dir"><option value="1">Buy</option><option value="-1">Sell</option></select></label>
+<label>Lot size<input type="number" id="lot" step="0.01" min="0.01" value="0.01" required></label>
+<label>Entry<input type="number" id="en" step="0.01" required></label>
+<label>Stop loss<input type="number" id="sl" step="0.01"></label>
+<label>Take profit<input type="number" id="tp" step="0.01"></label>
+<label>Exit<input type="number" id="ex" step="0.01"></label>
+<label>P&amp;L in $ (auto, editable)<input type="number" id="pl" step="0.01"></label>
+<label>Session<select id="ses"><option>Asia</option><option>London</option><option>New York</option><option>Overlap</option></select></label>
+<label>Setup<input id="setup" placeholder="e.g. Breakout, OB, Retest"></label>
+</div>
+<label style="margin-top:10px">Notes (why you took it, mistakes, emotions)<textarea id="notes"></textarea></label>
+<div class="drop" id="drop" tabindex="0" role="button">Tap to add trade screenshots, or drop or paste them here</div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<div class="prev" id="prev"></div>
+<div class="row"><button class="btn" type="submit">Save trade</button><button class="btn alt" type="button" id="cancel" hidden>Cancel edit</button><span class="mut" id="msg"></span></div>
+</form>
+
+<div class="list">
+<h2>Trades</h2>
+<div class="f">
+<select id="fres"><option value="">All results</option><option value="w">Wins</option><option value="l">Losses</option></select>
+<select id="fdir"><option value="">Buy and sell</option><option value="1">Buy</option><option value="-1">Sell</option></select>
+<button class="btn alt" id="exp" type="button">Export backup</button>
+<button class="btn alt" id="imp" type="button">Import backup</button>
+<input type="file" id="impf" accept="application/json" hidden>
+</div>
+<div id="items"></div>
+</div>
+</div>
+<div id="modal"><div class="card" id="card"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let trades=[],shots=[],editId=null,db=null;
+const DB='xau-journal',ST='trades';
+
+function openDB(){return new Promise(res=>{try{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(ST,{keyPath:'id'});r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>res()}catch(e){res()}})}
+function all(){return new Promise(res=>{if(!db)return res([]);try{const q=db.transaction(ST).objectStore(ST).getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])}catch(e){res([])}})}
+function put(t){return new Promise(res=>{if(!db)return res();try{const tx=db.transaction(ST,'readwrite');tx.objectStore(ST).put(t);tx.oncomplete=res;tx.onerror=res}catch(e){res()}})}
+function del(id){return new Promise(res=>{if(!db)return res();try{const tx=db.transaction(ST,'readwrite');tx.objectStore(ST).delete(id);tx.oncomplete=res;tx.onerror=res}catch(e){res()}})}
+
+const money=n=>(n<0?'-':'')+'$'+Math.abs(n).toFixed(2);
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function nowLocal(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
+
+function autoPL(){const e=+$('en').value,x=+$('ex').value,l=+$('lot').value,d=+$('dir').value;
+ if($('en').value&&$('ex').value&&l)$('pl').value=((x-e)*d*l*100).toFixed(2)}
+['en','ex','lot','dir'].forEach(i=>$(i).addEventListener('input',autoPL));
+
+function compress(file){return new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=1600,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.onerror=()=>res(null);im.src=fr.result};fr.onerror=()=>res(null);fr.readAsDataURL(file)})}
+async function addFiles(fl){for(const f of fl){if(!f.type.startsWith('image/'))continue;const d=await compress(f);if(d)shots.push(d)}renderPrev()}
+function renderPrev(){$('prev').innerHTML=shots.map((s,i)=>`<div><img src="${s}" alt="Screenshot ${i+1}"><button type="button" data-i="${i}" aria-label="Remove screenshot">×</button></div>`).join('')}
+$('prev').onclick=e=>{const b=e.target.closest('button');if(b){shots.splice(+b.dataset.i,1);renderPrev()}};
+$('drop').onclick=()=>$('file').click();
+$('drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}};
+$('file').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('on')};
+$('drop').ondragleave=()=>$('drop').classList.remove('on');
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('on');addFiles(e.dataTransfer.files)};
+document.addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length)addFiles(f)});
+
+function resetForm(){$('form').reset();$('dt').value=nowLocal();shots=[];editId=null;renderPrev();$('ftitle').textContent='New trade';$('cancel').hidden=true}
+$('cancel').onclick=resetForm;
+
+$('form').onsubmit=async e=>{e.preventDefault();
+ const t={id:editId||('t'+Date.now()),dt:$('dt').value,dir:+$('dir').value,lot:+$('lot').value,en:$('en').value,sl:$('sl').value,tp:$('tp').value,ex:$('ex').value,pl:$('pl').value===''?null:+$('pl').value,ses:$('ses').value,setup:$('setup').value,notes:$('notes').value,shots:[...shots]};
+ await put(t);
+ const i=trades.findIndex(x=>x.id===t.id);i>=0?trades[i]=t:trades.push(t);
+ $('msg').textContent=db?'Saved':'Saved for this session only: browser storage is unavailable';
+ setTimeout(()=>$('msg').textContent='',3000);
+ resetForm();render()};
+
+function stats(){const cl=trades.filter(t=>t.pl!==null),w=cl.filter(t=>t.pl>0),l=cl.filter(t=>t.pl<0);
+ const tot=cl.reduce((a,t)=>a+t.pl,0),gw=w.reduce((a,t)=>a+t.pl,0),gl=Math.abs(l.reduce((a,t)=>a+t.pl,0));
+ const wr=cl.length?Math.round(w.length/cl.length*100)+'%':'-';
+ const pf=gl?(gw/gl).toFixed(2):(gw?'∞':'-');
+ const S=(v,k,c)=>`<div class="st"><small>${k}</small><b class="${c||''}">${v}</b></div>`;
+ $('stats').innerHTML=S(money(tot),'Net P&L',tot>0?'pos':tot<0?'neg':'')+S(trades.length,'Trades')+S(wr,'Win rate')+S(pf,'Profit factor')+S(w.length?money(gw/w.length):'-','Avg win','pos')+S(l.length?money(-gl/l.length):'-','Avg loss','neg')}
+
+function render(){stats();
+ const fr=$('fres').value,fd=$('fdir').value;
+ const L=trades.filter(t=>(!fr||(fr==='w'?t.pl>0:t.pl<0))&&(!fd||t.dir===+fd)).sort((a,b)=>b.dt.localeCompare(a.dt));
+ $('items').innerHTML=L.length?L.map(t=>`<div class="t" data-id="${t.id}" tabindex="0">${t.shots[0]?`<img class="th" src="${t.shots[0]}" alt="Trade screenshot">`:'<div class="th">No image</div>'}<div><span class="tag ${t.dir>0?'b':'s'}">${t.dir>0?'Buy':'Sell'}</span>${t.lot} lot at ${esc(t.en)}<div class="mut">${new Date(t.dt).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})} · ${esc(t.ses)}${t.setup?' · '+esc(t.setup):''}${t.shots.length>1?' · '+t.shots.length+' images':''}</div></div><div class="pl ${t.pl>0?'pos':t.pl<0?'neg':''}">${t.pl===null?'Open':money(t.pl)}</div></div>`).join(''):'<div class="empty">No trades yet. Add your first XAUUSD trade above.</div>'}
+$('fres').onchange=$('fdir').onchange=render;
+$('items').onclick=e=>{const r=e.target.closest('.t');if(r)show(r.dataset.id)};
+$('items').onkeydown=e=>{if(e.key==='Enter'){const r=e.target.closest('.t');if(r)show(r.dataset.id)}};
+
+function show(id){const t=trades.find(x=>x.id===id);if(!t)return;
+ const K=(k,v)=>`<div><small>${k}</small>${v||'-'}</div>`;
+ $('card').innerHTML=`<h2>${t.dir>0?'Buy':'Sell'} XAUUSD · ${t.pl===null?'Open':`<span class="${t.pl>=0?'pos':'neg'}">${money(t.pl)}</span>`}</h2><div class="mut">${new Date(t.dt).toLocaleString()}</div>
+ <div class="kv">${K('Lot',t.lot)}${K('Entry',esc(t.en))}${K('Stop loss',esc(t.sl))}${K('Take profit',esc(t.tp))}${K('Exit',esc(t.ex))}${K('Session',esc(t.ses))}${K('Setup',esc(t.setup))}</div>
+ ${t.notes?`<p style="white-space:pre-wrap">${esc(t.notes)}</p>`:''}
+ ${t.shots.map((s,i)=>`<img src="${s}" alt="Screenshot ${i+1}">`).join('')}
+ <div class="row"><button class="btn" id="ed">Edit</button><button class="btn alt" id="dl">Delete</button><button class="btn alt" id="cl">Close</button></div>`;
+ $('modal').classList.add('on');
+ $('cl').onclick=()=>$('modal').classList.remove('on');
+ $('dl').onclick=async()=>{if(confirm('Delete this trade and its screenshots?')){await del(id);trades=trades.filter(x=>x.id!==id);$('modal').classList.remove('on');render()}};
+ $('ed').onclick=()=>{editId=id;$('dt').value=t.dt;$('dir').value=t.dir;$('lot').value=t.lot;$('en').value=t.en;$('sl').value=t.sl;$('tp').value=t.tp;$('ex').value=t.ex;$('pl').value=t.pl??'';$('ses').value=t.ses;$('setup').value=t.setup;$('notes').value=t.notes;shots=[...t.shots];renderPrev();$('ftitle').textContent='Edit trade';$('cancel').hidden=false;$('modal').classList.remove('on');window.scrollTo({top:0,behavior:'smooth'})}}
+$('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('on')};
+
+$('exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(trades)],{type:'application/json'}));a.download='xauusd-journal-backup.json';a.click()};
+$('imp').onclick=()=>$('impf').click();
+$('impf').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());for(const t of d){await put(t);const i=trades.findIndex(x=>x.id===t.id);i>=0?trades[i]=t:trades.push(t)}render()}catch(x){alert('This file is not a valid journal backup.')}e.target.value=''};
+
+(async()=>{await openDB();trades=await all();$('dt').value=nowLocal();render()})();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
